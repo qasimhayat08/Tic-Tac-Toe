@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Tic-Tac-Toe | Static Design (HTML & CSS only)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1a2a3a 0%, #0f1a24 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Roboto', sans-serif;
+            padding: 1.5rem;
+        }
+
+        /* main game card */
+        .game-container {
+            background: rgba(22, 34, 48, 0.7);
+            backdrop-filter: blur(3px);
+            border-radius: 4rem;
+            padding: 1.8rem 2rem 2.2rem;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* game board panel */
+        .game-panel {
+            background: #0e1a24;
+            border-radius: 2.5rem;
+            padding: 1.5rem;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4), 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* status header */
+        .status-area {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            background: #071016;
+            padding: 0.8rem 1rem;
+            border-radius: 3rem;
+            box-shadow: inset 0 1px 3px #00000033, 0 2px 4px rgba(255, 255, 255, 0.05);
+        }
+
+        .turn-indicator {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #eef2f5, #cbdbe2);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .turn-icon {
+            font-size: 2rem;
+            background: #1f2e3c;
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            line-height: 48px;
+            text-align: center;
+            border-radius: 60px;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 3px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Tic Tac Toe Grid - pure CSS Grid */
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            background-color: #10212b;
+            padding: 12px;
+            border-radius: 2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        /* cell styling */
+        .cell {
+            aspect-ratio: 1 / 1;
+            background: radial-gradient(circle at 30% 25%, #1f3e4f, #0c1920);
+            border-radius: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            font-weight: 700;
+            font-family: 'Segoe UI', 'Fira Sans', system-ui;
+            color: white;
+            text-shadow: 0 4px 8px black;
+            box-shadow: 0 10px 0 #031018, inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.18s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        /* Example X marker */
+        .cell.x-marker {
+            color: #ffd966;
+            text-shadow: 0 0 12px #ffb347, 0 2px 0 #a35100;
+            background: radial-gradient(circle at 30% 25%, #2c4b5e, #0e1e28);
+        }
+
+        /* Example O marker */
+        .cell.o-marker {
+            color: #6bc9ff;
+            text-shadow: 0 0 10px #0084ff, 0 2px 0 #004e7c;
+            background: radial-gradient(circle at 30% 25%, #235b6e, #0a1a24);
+        }
+
+        /* reset button */
+        .reset-btn {
+            background: linear-gradient(135deg, #ff9a5e, #e05a2a);
+            border: none;
+            width: 100%;
+            padding: 0.9rem 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-family: inherit;
+            color: #fef7e0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4rem;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #812a00;
+            transition: 0.07s linear;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .reset-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 4px 0 #812a00;
+        }
+
+        /* footer note */
+        .footer-note {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: #9bb7cd;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* responsive */
+        @media (max-width: 500px) {
+            .game-container {
+                padding: 1rem 1.2rem 1.6rem;
+            }
+
+            .cell {
+                font-size: 3rem;
+            }
+
+            .turn-indicator {
+                font-size: 1.2rem;
+            }
+
+            .turn-icon {
+                width: 40px;
+                height: 40px;
+                line-height: 40px;
+                font-size: 1.6rem;
+            }
+
+            .reset-btn {
+                font-size: 1.2rem;
+                padding: 0.7rem 0;
+            }
+
+            .board {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game-container">
+        <div class="game-panel">
+            <!-- status board -->
+            <div class="status-area">
+                <div class="turn-indicator">
+                    <span class="turn-icon">❌</span>
+                    <span>Player X's turn</span>
+                </div>
+            </div>
+
+            <!-- game grid 3x3 - static example with some markers -->
+            <div class="board">
+                <div class="cell x-marker"></div>
+                <div class="cell o-marker"></div>
+                <div class="cell x-marker"></div>
+                <div class="cell o-marker"></div>
+                <div class="cell x-marker"></div>
+                <div class="cell"></div>
+                <div class="cell o-marker"></div>
+                <div class="cell"></div>
+                <div class="cell"></div>
+            </div>
+
+            <!-- reset button (visual only) -->
+            <button class="reset-btn">⟳ New Game</button>
+            <div class="footer-note">
+                ✦ Static Design ✦ HTML & CSS only ✦ No interactivity ✦
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+<script>
+    
+   let turn = "X";
+let isGameOver = false;
+
+// change turn
+const changeturn = () => {
+    return turn === "X" ? "O" : "X";
+};
+
+// select elements
+let boxes = document.getElementsByClassName("cell");
+let turnText = document.querySelector(".turn-indicator span:last-child");
+let resetBtn = document.querySelector(".reset-btn");
+
+// check winner
+const checkWinner = () => {
+    let wins = [
+        [0,1,2],
+        [3,4,5],
+        [6,7,8],
+        [0,3,6],
+        [1,4,7],
+        [2,5,8],
+        [0,4,8],
+        [2,4,6]
+    ];
+
+    wins.forEach(e => {
+        if (
+            boxes[e[0]].innerText !== "" &&
+            boxes[e[0]].innerText === boxes[e[1]].innerText &&
+            boxes[e[1]].innerText === boxes[e[2]].innerText
+        ) {
+            turnText.innerText = boxes[e[0]].innerText + " Wins!";
+            isGameOver = true;
+        }
+    });
+};
+
+// game click logic
+Array.from(boxes).forEach(element => {
+    element.addEventListener("click", () => {
+
+        if (element.innerText === "" && !isGameOver) {
+
+            element.innerText = turn;
+
+            if (turn === "X") {
+                element.classList.add("x-marker");
+            } else {
+                element.classList.add("o-marker");
+            }
+
+            checkWinner();
+
+            if (!isGameOver) {
+                turn = changeturn();
+                turnText.innerText = "Player " + turn + "'s turn";
+            }
+        }
+    });
+});
+
+// reset button
+resetBtn.addEventListener("click", () => {
+
+    Array.from(boxes).forEach(element => {
+        element.innerText = "";
+        element.classList.remove("x-marker", "o-marker");
+    });
+
+    turn = "X";
+    isGameOver = false;
+    turnText.innerText = "Player X's turn";
+});
+
+
+
+
+
+
+</script>
+
+</body>
+
+</html>
